@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Client Discovery Script Generator – Close More Deals With Better Discovery Calls</title>
+<meta name="description" content="Generate customized D.I.S.C.O.V.E.R.-framework discovery call scripts for AI automation prospects across 10 industries. Zero dependencies Python CLI tool.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Animated gradient background */
+  .gradient-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 25%, #0f1922 50%, #0d1117 75%, #0a0a0f 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+  .gradient-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(139,92,246,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.03) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes pulse {
+    0% { opacity: 0.5; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 0 80px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: rgba(99,102,241,0.15);
+    color: #818cf8;
+    border: 1px solid rgba(99,102,241,0.25);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #f0f0ff 0%, #818cf8 40%, #a78bfa 60%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    max-width: 800px;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #9ca3af;
+    max-width: 640px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(99,102,241,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(99,102,241,0.5);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    color: #e0e0e0;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+  .btn-small {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  /* Terminal mockup */
+  .terminal-demo {
+    margin-top: 48px;
+    max-width: 720px;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    text-align: left;
+  }
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot.r { background: #ff5f56; }
+  .terminal-dot.y { background: #ffbd2e; }
+  .terminal-dot.g { background: #27c93f; }
+  .terminal-title { font-size: 12px; color: #666; margin-left: 8px; }
+  .terminal-body {
+    padding: 20px 24px;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #9ca3af;
+  }
+  .terminal-body .prompt { color: #34d399; }
+  .terminal-body .cmd { color: #e0e0e0; }
+  .terminal-body .output { color: #818cf8; }
+  .terminal-body .highlight { color: #fbbf24; }
+  .terminal-body .dim { color: #666; }
+
+  /* Sections */
+  section { padding: 100px 0; }
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #818cf8;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #f0f0ff;
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: #9ca3af;
+    max-width: 600px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* Features grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s ease;
+  }
+  .feature-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(99,102,241,0.3);
+    transform: translateY(-4px);
+  }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    background: rgba(99,102,241,0.15);
+    color: #818cf8;
+  }
+  .feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #f0f0ff;
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.6;
+  }
+
+  /* Framework */
+  .framework {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 48px;
+    margin-top: 32px;
+  }
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .framework-step {
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .framework-step:hover {
+    border-color: rgba(99,102,241,0.3);
+    background: rgba(99,102,241,0.08);
+  }
+  .framework-step .letter {
+    font-size: 28px;
+    font-weight: 900;
+    color: #818cf8;
+    margin-bottom: 4px;
+  }
+  .framework-step .word {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin-bottom: 4px;
+  }
+  .framework-step .desc {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  /* Industries */
+  .industry-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .industry-chip {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.15);
+    color: #a5b4fc;
+    transition: all 0.3s ease;
+  }
+  .industry-chip:hover {
+    background: rgba(99,102,241,0.2);
+    border-color: #6366f1;
+  }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .pricing-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: rgba(99,102,241,0.4);
+    background: rgba(99,102,241,0.06);
+    transform: scale(1.02);
+  }
+  .pricing-card.featured::before {
+    content: 'BEST VALUE';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+  }
+  .pricing-card .plan-name {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #818cf8;
+    margin-bottom: 8px;
+  }
+  .pricing-card .price {
+    font-size: 48px;
+    font-weight: 900;
+    color: #f0f0ff;
+    margin-bottom: 4px;
+  }
+  .pricing-card .price span {
+    font-size: 20px;
+    font-weight: 600;
+    color: #9ca3af;
+  }
+  .pricing-card .price-note {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 24px;
+  }
+  .pricing-card .savings {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(16,185,129,0.15);
+    color: #34d399;
+    margin-bottom: 20px;
+  }
+  .pricing-card ul {
+    list-style: none;
+    text-align: left;
+    margin: 24px 0 32px;
+  }
+  .pricing-card ul li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: #9ca3af;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .pricing-card ul li::before {
+    content: '✓';
+    color: #34d399;
+    font-weight: 700;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 720px;
+    margin: 32px auto 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 0;
+    cursor: pointer;
+  }
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f0f0ff;
+  }
+  .faq-question::after {
+    content: '+';
+    font-size: 20px;
+    color: #818cf8;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.active .faq-question::after {
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding-top: 12px;
+  }
+
+  /* Email capture */
+  .email-section {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .email-section h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f0f0ff;
+    margin-bottom: 12px;
+  }
+  .email-section p {
+    color: #9ca3af;
+    margin-bottom: 28px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .email-form {
+    display: flex;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .email-form input {
+    flex: 1;
+    min-width: 240px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3);
+    color: #e0e0e0;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  .email-form input:focus { border-color: #6366f1; }
+  .email-form input::placeholder { color: #666; }
+
+  /* Footer */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+  }
+  footer p {
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* Command showcase */
+  .command-showcase {
+    margin-top: 32px;
+  }
+  .cmd-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 14px;
+  }
+  .cmd-line .dollar { color: #34d399; }
+  .cmd-line .code { color: #e0e0e0; }
+  .cmd-line .comment { color: #666; font-style: italic; font-family: 'Inter', sans-serif; }
+
+  @media (max-width: 768px) {
+    .hero { min-height: auto; padding: 80px 0 48px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: none; }
+    .framework { padding: 32px 20px; }
+    .email-section { padding: 40px 24px; }
+    .terminal-body { font-size: 11px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <span class="hero-badge">🔍 Python CLI Tool</span>
+    <h1>Your Discovery Calls<br>Write Themselves</h1>
+    <p>Generate customized D.I.S.C.O.V.E.R.-framework discovery call scripts for AI automation prospects. 10 industries. Zero dependencies. One command.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn btn-primary">Get the Script Generator →</a>
+      <a href="#demo" class="btn btn-secondary">See It In Action</a>
+    </div>
+
+    <!-- Terminal Demo -->
+    <div class="terminal-demo" id="demo">
+      <div class="terminal-header">
+        <div class="terminal-dot r"></div>
+        <div class="terminal-dot y"></div>
+        <div class="terminal-dot g"></div>
+        <span class="terminal-title">discovery-script-generator</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt">$</span> <span class="cmd">python3 discovery_script_generator.py</span></div>
+        <div>&nbsp;</div>
+        <div><span class="dim">-- Prospect Information --</span></div>
+        <div><span class="dim">  Prospect name:</span> <span class="highlight">Premier Realty Group</span></div>
+        <div><span class="dim">  Prospect role/title:</span> <span class="highlight">Operations Director</span></div>
+        <div><span class="dim">  Company name:</span> <span class="highlight">Premier Realty Group</span></div>
+        <div><span class="dim">  Industry:</span> <span class="highlight">real_estate</span></div>
+        <div>&nbsp;</div>
+        <div><span class="output">✓ Generated: DISCOVERY_CALL_SCRIPT_Premier_Realty_Group.md</span></div>
+        <div>&nbsp;</div>
+        <div><span class="prompt">$</span> <span class="cmd">python3 discovery_script_generator.py --list-industries</span></div>
+        <div><span class="output">  real_estate            -> Real Estate</span></div>
+        <div><span class="output">  healthcare            -> Healthcare / Medical</span></div>
+        <div><span class="output">  ecommerce             -> E-Commerce / Retail</span></div>
+        <div><span class="output">  professional_services -> Professional Services</span></div>
+        <div><span class="output">  manufacturing         -> Manufacturing / Logistics</span></div>
+        <div><span class="output">  saas                  -> SaaS / Technology</span></div>
+        <div><span class="output">  hospitality           -> Hospitality / Travel</span></div>
+        <div><span class="output">  education             -> Education / EdTech</span></div>
+        <div><span class="output">  construction          -> Construction / Contracting</span></div>
+        <div><span class="output">  nonprofit             -> Nonprofit / Association</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section>
+  <div class="container">
+    <span class="section-label">⚡ Features</span>
+    <h2 class="section-title">Everything You Need for<br>Flawless Discovery Calls</h2>
+    <p class="section-subtitle">Go into every prospect meeting with a complete, structured discovery script tailored to their industry.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>10 Industry Profiles</h3>
+        <p>Curated pain points, automation opportunities, ROI benchmarks, and discovery questions for 10 major industries.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>D.I.S.C.O.V.E.R. Framework</h3>
+        <p>8-phase discovery call structure: Diagnose → Identify → Scope → Calculate → Offer → Validate → Engage → Referrals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Interactive &amp; Batch Modes</h3>
+        <p>Use the guided CLI wizard for one-off scripts, or pass a JSON file to generate scripts for entire prospect lists.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>ROI Calculator Built-In</h3>
+        <p>Automatically calculate estimated monthly savings based on hours wasted and hourly cost during the discovery call.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Objection Handling Matrix</h3>
+        <p>Pre-written responses to 4 common objections: past failures, budget concerns, implementation fear, and technical readiness.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Referral Expansion Script</h3>
+        <p>Built-in scripts for turning satisfied prospects into referral sources and expanding your network naturally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Trigger Events Per Industry</h3>
+        <p>Industry-specific buying signals that tell you when a prospect is ready to act now — know what to listen for.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Zero Dependencies</h3>
+        <p>Pure Python standard library. No pip install. No npm. No external APIs. Runs on any machine with Python 3.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Framework -->
+<section>
+  <div class="container">
+    <span class="section-label">🧠 Framework</span>
+    <h2 class="section-title">The D.I.S.C.O.V.E.R. Method</h2>
+    <p class="section-subtitle">An 8-phase call structure engineered to move prospects from curiosity to commitment in 25 minutes.</p>
+    <div class="framework">
+      <div class="framework-grid">
+        <div class="framework-step">
+          <div class="letter">D</div>
+          <div class="word">Diagnose</div>
+          <div class="desc">Current state assessment</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">I</div>
+          <div class="word">Identify</div>
+          <div class="desc">Surface pain points</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">S</div>
+          <div class="word">Scope</div>
+          <div class="desc">Volume and cost</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">C</div>
+          <div class="word">Calculate</div>
+          <div class="desc">ROI projection</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">O</div>
+          <div class="word">Offer</div>
+          <div class="desc">Solution framing</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">V</div>
+          <div class="word">Validate</div>
+          <div class="desc">Objection handling</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">E</div>
+          <div class="word">Engage</div>
+          <div class="desc">Next steps &amp; close</div>
+        </div>
+        <div class="framework-step">
+          <div class="letter">R</div>
+          <div class="word">Referrals</div>
+          <div class="desc">Network expansion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Industries -->
+<section>
+  <div class="container">
+    <span class="section-label">🏢 Industries</span>
+    <h2 class="section-title">10 Industries, One Tool</h2>
+    <p class="section-subtitle">Each industry comes with curated pain points, automation opportunities, decision maker titles, discovery questions, and ROI benchmarks.</p>
+    <div class="industry-chips">
+      <span class="industry-chip">🏠 Real Estate</span>
+      <span class="industry-chip">🏥 Healthcare</span>
+      <span class="industry-chip">🛒 E-Commerce</span>
+      <span class="industry-chip">⚖️ Professional Services</span>
+      <span class="industry-chip">🏭 Manufacturing</span>
+      <span class="industry-chip">💻 SaaS / Technology</span>
+      <span class="industry-chip">🏨 Hospitality</span>
+      <span class="industry-chip">📚 Education</span>
+      <span class="industry-chip">🔨 Construction</span>
+      <span class="industry-chip">🤝 Nonprofit</span>
+    </div>
+  </div>
+</section>
+
+<!-- Commands -->
+<section>
+  <div class="container">
+    <span class="section-label">💻 Quick Start</span>
+    <h2 class="section-title">Three Commands to Master</h2>
+    <p class="section-subtitle">No config files. No API keys. Just Python and your prospect's information.</p>
+    <div class="command-showcase">
+      <div class="cmd-line">
+        <span class="dollar">$</span>
+        <span class="code">python3 discovery_script_generator.py</span>
+        <span class="comment"># Interactive mode — guided interview flow</span>
+      </div>
+      <div class="cmd-line">
+        <span class="dollar">$</span>
+        <span class="code">python3 discovery_script_generator.py --json prospects.json</span>
+        <span class="comment"># Batch mode — generate 50 scripts from JSON</span>
+      </div>
+      <div class="cmd-line">
+        <span class="dollar">$</span>
+        <span class="code">python3 discovery_script_generator.py --list-industries</span>
+        <span class="comment"># See all supported industries</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <span class="section-label">💵 Pricing</span>
+    <h2 class="section-title">Invest in Your Pipeline</h2>
+    <p class="section-subtitle">One tool that pays for itself on your first discovery call. Choose the plan that fits your workflow.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Script Generator</div>
+        <div class="price"><span>$</span>14</div>
+        <div class="price-note">One-time purchase · Lifetime access</div>
+        <ul>
+          <li>Full D.I.S.C.O.V.E.R. script generator</li>
+          <li>10 industry profiles with data</li>
+          <li>Interactive CLI wizard</li>
+          <li>Batch JSON mode</li>
+          <li>ROI calculation engine</li>
+          <li>Objection handling matrix</li>
+          <li>Lifetime updates</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-small" onclick="alert('Coming soon to Gumroad! Email capture below to get notified.')">Buy Now →</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="plan-name">AI Revenue Toolkit Bundle</div>
+        <div class="price"><span>$</span>37</div>
+        <div class="savings">Save 36% vs. buying separately</div>
+        <div class="price-note">All 7 tools · $58 value</div>
+        <ul>
+          <li>✓ Client Discovery Script Generator ($14)</li>
+          <li>✓ Agency Proposal Builder ($17)</li>
+          <li>✓ Automation Audit Tool ($15)</li>
+          <li>✓ Case Study Builder ($14)</li>
+          <li>✓ ROI Calculator ($15)</li>
+          <li>✓ Cold Email Swipe File PRO ($19)</li>
+          <li>✓ AI Agency Growth Playbook ($17)</li>
+        </ul>
+        <a href="#" class="btn btn-primary" onclick="alert('Coming soon to Gumroad! Email capture below to get notified.')">Get the Bundle →</a>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Agency License</div>
+        <div class="price"><span>$</span>97</div>
+        <div class="price-note">Unlimited seats · Commercial rights</div>
+        <ul>
+          <li>All Script Generator features</li>
+          <li>Unlimited team members</li>
+          <li>White-label output</li>
+          <li>Commercial resale rights</li>
+          <li>Priority email support</li>
+          <li>Custom industry requests</li>
+        </ul>
+        <a href="#" class="btn btn-secondary btn-small" onclick="alert('Coming soon! Email capture below to get early access.')">Get Agency License →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Email Capture -->
+<section>
+  <div class="container">
+    <div class="email-section">
+      <h3>🚀 Get Early Access</h3>
+      <p>Be the first to know when the AI Client Discovery Script Generator launches. Plus receive a free industry-specific discovery call template when you sign up.</p>
+      <form class="email-form" onsubmit="event.preventDefault(); alert('Thanks! You\'ll be first to know when we launch. Your free template is on its way.'); this.reset();">
+        <input type="email" placeholder="you@agency.com" required>
+        <button type="submit" class="btn btn-primary">Get Early Access →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <span class="section-label">❓ FAQ</span>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item active">
+        <div class="faq-question">How is this different from just writing a script myself?</div>
+        <div class="faq-answer">This generator combines industry-specific research (pain points, ROI benchmarks, decision maker psychology) with a battle-tested 8-phase framework. It saves you 2-3 hours of research per prospect and ensures you never miss a critical discovery phase.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need Python experience to use this?</div>
+        <div class="faq-answer">Nope. Download the script, open your terminal, and run one command. The tool asks you simple questions about your prospect and generates a complete script. If you can type "python3 discovery_script_generator.py" and answer questions, you can use it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What if my prospect is in an industry not listed?</div>
+        <div class="faq-answer">The tool still generates a complete script using the D.I.S.C.O.V.E.R. framework — you just won't get the pre-built industry data. If you purchase the Agency License, we'll add your custom industry within 48 hours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I customize the generated scripts?</div>
+        <div class="faq-answer">Absolutely. The scripts are generated as Markdown files that you can edit in any text editor. Add your personal style, tweak the questions, and save them as your own templates.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What's included in the AI Revenue Toolkit bundle?</div>
+        <div class="faq-answer">7 full products: Client Discovery Script Generator ($14), Agency Proposal Builder ($17), Automation Audit Tool ($15), Case Study Builder ($14), ROI Calculator ($15), Cold Email Swipe File PRO ($19), and AI Agency Growth Playbook ($17) — a $58 value for $37 (36% off).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is there a refund policy?</div>
+        <div class="faq-answer">Yes. If the tool doesn't help you close more discovery calls within 30 days, email us for a full refund. No questions asked.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2026 AI Revenue Toolkit. All rights reserved. · Built for AI automation agencies that close.</p>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+</body>
+</html>

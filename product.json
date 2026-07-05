@@ -1,0 +1,34 @@
+{
+  "name": "AI Client Discovery Script Generator",
+  "version": "1.0",
+  "updated": "2026-07-05",
+  "description": "Python CLI tool that interviews users about prospects and generates customized D.I.S.C.O.V.E.R.-framework discovery call scripts. Zero dependencies, interactive and batch modes. Covers 10 industries (Real Estate, Healthcare, E-Commerce, Professional Services, Manufacturing, SaaS, Hospitality, Education, Construction, Nonprofit) with industry-specific pain points, automation opportunities, ROI benchmarks, discovery questions, objection handlers, and trigger events.",
+  "price": 14,
+  "bundle_price": 37,
+  "features": [
+    "Interactive CLI mode with guided interview flow",
+    "Batch JSON mode for multiple prospects",
+    "10 industries with curated data (pain points, opps, ROI metrics, questions)",
+    "D.I.S.C.O.V.E.R. framework (8-phase discovery call structure)",
+    "Industry-specific openers for each vertical",
+    "ROI calculation engine based on hours wasted and hourly cost",
+    "Objection handling matrix (4 common objections with responses)",
+    "Referral expansion script",
+    "Trigger events for each industry (buying signals)",
+    "Zero external dependencies"
+  ],
+  "files": {
+    "script": "discovery_script_generator.py",
+    "product_json": "product.json"
+  },
+  "commands": {
+    "interactive": "python3 discovery_script_generator.py",
+    "list_industries": "python3 discovery_script_generator.py --list-industries",
+    "batch": "python3 discovery_script_generator.py --json prospects.json",
+    "help": "python3 discovery_script_generator.py --help"
+  },
+  "round": 1,
+  "action": "product_build",
+  "round_option": "d",
+  "build_type": "Python CLI tool - AI Client Discovery Script Generator"
+}
